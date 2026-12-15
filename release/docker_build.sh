@@ -84,11 +84,11 @@ echo "  ENV=        ${ENV}"
 echo "  VER=        ${VER}"
 echo "  GIT_BRANCH_LBL= ${GIT_BRANCH_LBL}"
 echo "  GIT_COMMIT_LBL= ${GIT_COMMIT_LBL}"
-docker build -f Dockerfile_api \
+docker build --pull -f Dockerfile_api \
    --label VER="${VER}" --label GIT_COMMIT="${GIT_COMMIT_LBL}" --label GIT_BRANCH="${GIT_BRANCH_LBL}" \
     -t "${TAG_UNIQ1}" .
 # Build image from Dockerfile_dispatcher
-docker build -f Dockerfile_dispatcher \
+docker build --pull -f Dockerfile_dispatcher \
    --label VER="${VER}" --label GIT_COMMIT="${GIT_COMMIT_LBL}" --label GIT_BRANCH="${GIT_BRANCH_LBL}" \
     -t "${TAG_UNIQ2}" .
 
